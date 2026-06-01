@@ -11,7 +11,7 @@
     // "disableReferencedProjectLoad": true,             /* Reduzir o número de projetos carregados automaticamente pelo TypeScript. */
 
     /* Idioma e Ambiente */
-    "target": "es2019" /* Definir a versão do idioma do JavaScript para o JavaScript emitido e incluir as declarações de biblioteca compatíveis. */,
+    "target": "esnext" /* Definir a versão do idioma do JavaScript para o JavaScript emitido e incluir as declarações de biblioteca compatíveis. */,
     // "lib": [],                                        /* Especificar um conjunto de arquivos de declaração de biblioteca empacotados que descreva o ambiente de tempo de runtime de destino. */
     // "jsx": "preserve",                                /* Especifique qual código JSX é gerado. */
     // "experimentalDecorators": true,                   /* Enable experimental support for legacy experimental decorators. */
@@ -26,7 +26,7 @@
 
     /* Módulos */
     "module": "commonjs" /* Especifique qual código do módulo é gerado. */,
-    // "rootDir": "./",                                  /* Especifique a pasta raiz em seus arquivos de origem. */
+    "rootDir": "./src" /* Especifique a pasta raiz em seus arquivos de origem. */,
     // "moduleResolution": "node10",                     /* Especifique como o TypeScript procura um arquivo de um determinado especificador de módulo. */
     // "baseUrl": "./",                                  /* Especificar o diretório base para resolver nomes de módulos não relativos. */
     // "paths": {},                                      /* Especificar um conjunto de entradas que remapeiem importações para locais de pesquisa adicionais. */
