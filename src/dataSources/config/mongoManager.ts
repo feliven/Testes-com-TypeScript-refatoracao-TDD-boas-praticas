@@ -1,5 +1,8 @@
+import { MongoClient } from "mongodb";
+
 export class MongoManager {
   private static instance: MongoManager;
+  private client?: MongoClient;
 
   private constructor() {}
 
@@ -10,5 +13,9 @@ export class MongoManager {
     return MongoManager.instance;
   }
 
-  public static async connect() {}
+  public async connect(url: string) {
+    if (!this.client) {
+      this.client = await MongoClient.connect(url);
+    }
+  }
 }
