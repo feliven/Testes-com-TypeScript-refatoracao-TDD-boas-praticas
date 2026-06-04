@@ -2,12 +2,12 @@ import { ObjectId } from "mongodb";
 import { HttpRequest, HttpResponse } from "../../interfaces/http";
 import { badRequest, deleted, serverError, unknownError } from "../../presentations/api/httpResponses/httpResponses";
 import { Controller } from "../../interfaces/controller";
-import { RemoveTask, RemoveTaskModel } from "../../../usecases/removeTask";
+import { DeleteTask, DeleteTaskModel } from "../../../usecases/deleteTask";
 import { Validation } from "../../interfaces/validations";
 
-export class RemoveTaskController implements Controller {
+export class DeleteTaskController implements Controller {
   constructor(
-    private readonly removeTask: RemoveTask,
+    private readonly deleteTask: DeleteTask,
     private readonly validation: Validation,
   ) {}
 
@@ -19,11 +19,11 @@ export class RemoveTaskController implements Controller {
         return badRequest(error);
       }
 
-      const deletionData: RemoveTaskModel = {
-        id: new ObjectId((httpRequest.body as RemoveTaskModel).id),
+      const deletionData: DeleteTaskModel = {
+        id: new ObjectId((httpRequest.body as DeleteTaskModel).id),
       };
 
-      const task = await this.removeTask.remove(deletionData);
+      const task = await this.deleteTask.delete(deletionData);
 
       // throw new Error("erro forçado");
       return deleted(task);

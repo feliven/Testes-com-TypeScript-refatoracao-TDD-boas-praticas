@@ -3,7 +3,7 @@ import { RequiredFieldsValidation } from "../validations/requiredFieldsValidatio
 import { ValidationComposite } from "../validations/validationComposite";
 import { ObjectIdValidation } from "../validations/objectIdValidation";
 
-export const removeTaskValidationCompositeFactory = (): ValidationComposite => {
+export const deleteTaskValidationCompositeFactory = (): ValidationComposite => {
   const validations: Validation[] = [];
 
   // required fields

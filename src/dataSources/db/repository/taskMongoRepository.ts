@@ -1,6 +1,6 @@
 import { Task } from "../../../entities/task";
 import { AddTaskModel } from "../../../usecases/addTask";
-import { RemoveTaskModel } from "../../../usecases/removeTask";
+import { DeleteTaskModel } from "../../../usecases/deleteTask";
 import { AddTaskRepository } from "../../../usecases/repository/addTaskRepository";
 import { MongoManager } from "../../config/mongoManager";
 
@@ -26,7 +26,7 @@ export class TaskMongoRepository implements AddTaskRepository {
     return task;
   }
 
-  async remove(taskData: RemoveTaskModel): Promise<Task> {
+  async delete(taskData: DeleteTaskModel): Promise<Task> {
     const taskCollection = MongoManager.getInstance().getCollection("tasks");
 
     const taskById = await taskCollection.findOne({ _id: taskData.id });

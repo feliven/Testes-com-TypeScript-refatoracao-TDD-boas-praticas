@@ -1,13 +1,13 @@
 import { DbAddTask } from "../../dataSources/db/dbAddTask";
-import { DbRemoveTask } from "../../dataSources/db/dbRemoveTask";
+import { DbDeleteTask } from "../../dataSources/db/dbDeleteTask";
 import { LogErrorMongoRepository } from "../../dataSources/db/repository/logErrorMongoRepository";
 import { TaskMongoRepository } from "../../dataSources/db/repository/taskMongoRepository";
 import { AddTaskController } from "../controllers/task/addTask";
-import { RemoveTaskController } from "../controllers/task/removeTask";
+import { DeleteTaskController } from "../controllers/task/deleteTask";
 import { LogErrorControllerDecorator } from "../decorators/logErrorDecorator";
 import { Controller } from "../interfaces/controller";
 import { addTaskValidationCompositeFactory } from "./addTaskValidationCompositeFactory";
-import { removeTaskValidationCompositeFactory } from "./removeTaskValidationCompositeFactory";
+import { deleteTaskValidationCompositeFactory } from "./deleteTaskValidationCompositeFactory";
 
 export const addTaskControllerFactory = (): Controller => {
   const taskMongoRepository = new TaskMongoRepository();
@@ -18,11 +18,11 @@ export const addTaskControllerFactory = (): Controller => {
   return new LogErrorControllerDecorator(addTaskController, logErrorMongoRepository);
 };
 
-export const removeTaskControllerFactory = (): Controller => {
+export const deleteTaskControllerFactory = (): Controller => {
   const taskMongoRepository = new TaskMongoRepository();
-  const dbRemoveTask = new DbRemoveTask(taskMongoRepository);
-  const removeTaskController = new RemoveTaskController(dbRemoveTask, removeTaskValidationCompositeFactory());
+  const dbDeleteTask = new DbDeleteTask(taskMongoRepository);
+  const deleteTaskController = new DeleteTaskController(dbDeleteTask, deleteTaskValidationCompositeFactory());
   const logErrorMongoRepository = new LogErrorMongoRepository();
 
-  return new LogErrorControllerDecorator(removeTaskController, logErrorMongoRepository);
+  return new LogErrorControllerDecorator(deleteTaskController, logErrorMongoRepository);
 };
