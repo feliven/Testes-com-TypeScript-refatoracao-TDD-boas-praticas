@@ -1,5 +1,6 @@
 import { Task } from "../../../entities/task";
 import { AddTaskModel } from "../../../usecases/addTask";
+import { RemoveTaskModel } from "../../../usecases/removeTask";
 import { AddTaskRepository } from "../../../usecases/repository/addTaskRepository";
 import { MongoManager } from "../../config/mongoManager";
 
@@ -21,6 +22,33 @@ export class TaskMongoRepository implements AddTaskRepository {
       description: taskById.description,
       date: taskById.date,
     };
+
+    return task;
+  }
+
+  async remove(taskData: RemoveTaskModel): Promise<Task> {
+    const taskCollection = MongoManager.getInstance().getCollection("tasks");
+
+    const taskById = await taskCollection.findOne({ _id: taskData.id });
+
+    if (!taskById) {
+      throw new Error("Tarefa não encontrada");
+    }
+
+    const task: Task = {
+      id: taskById._id.toHexString(),
+      title: taskById.title,
+      description: taskById.description,
+      date: taskById.date,
+    };
+
+    await taskCollection.deleteOne({ _id: taskData.id });
+
+    const taskStillExists = await taskCollection.findOne({ _id: taskData.id });
+
+    if (taskStillExists) {
+      throw new Error("Erro ao remover tarefa");
+    }
 
     return task;
   }
