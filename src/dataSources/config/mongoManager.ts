@@ -1,4 +1,4 @@
-import { MongoClient } from "mongodb";
+import { Collection, MongoClient } from "mongodb";
 
 export class MongoManager {
   private static instance: MongoManager;
@@ -17,5 +17,13 @@ export class MongoManager {
     if (!this.client) {
       this.client = await MongoClient.connect(url);
     }
+  }
+
+  public getCollection(name: string): Collection {
+    if (!this.client) {
+      throw new Error("MongoDB Client não está conectado");
+    }
+
+    return this.client?.db().collection(name);
   }
 }
