@@ -1,33 +1,32 @@
-import validator from "validator";
-import { HttpRequest, HttpResponse } from "../../interfaces/http";
-import { InvalidParamError } from "../../presentations/api/errors/invalid-param-error";
-import { MissingParamError } from "../../presentations/api/errors/missing-param-error";
-import {
-  badRequest,
-  created,
-} from "../../presentations/api/httpResponses/httpResponses";
-import { Request, Response } from "express";
+import { HttpRequest, HttpResponse, Controller, Validation } from "../../interfaces/";
+import { AddTask, AddTaskModel } from "../../../usecases/";
+import { badRequest, created, serverError, unknownError } from "../../presentations/api/httpResponses/httpResponses";
 
-export class AddTaskController {
-  async handle(req: Request, res: Response) {
-    const requiredFields = ["title", "description", "date"];
+export class AddTaskController implements Controller {
+  constructor(
+    private readonly addTask: AddTask,
+    private readonly validation: Validation,
+  ) {}
 
-    for (const field of requiredFields) {
-      if (!req.body[field]) {
-        return badRequest(new MissingParamError(field));
+  async handle(httpRequest: HttpRequest): Promise<HttpResponse> {
+    try {
+      const error = this.validation.validate(httpRequest.body);
+
+      if (error) {
+        return badRequest(error);
       }
+
+      const { title, description, date } = httpRequest.body as AddTaskModel;
+
+      const task = await this.addTask.add({ title, description, date });
+
+      // throw new Error("erro forçado");
+      return created(task);
+    } catch (error) {
+      if (error instanceof Error) {
+        return serverError(error);
+      }
+      return unknownError(error);
     }
-    const { title, description, date } = req.body;
-
-    const isValid = validator.isDate(date, {
-      format: "DD-MM-YYYY",
-    });
-
-    if (!isValid) {
-      return badRequest(new InvalidParamError("date"));
-    }
-
-    const task = { title, description, date };
-    res.json(created(task));
   }
 }
