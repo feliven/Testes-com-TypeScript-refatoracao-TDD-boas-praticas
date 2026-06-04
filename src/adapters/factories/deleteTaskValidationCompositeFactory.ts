@@ -1,7 +1,5 @@
-import { Validation } from "../interfaces/validations";
-import { RequiredFieldsValidation } from "../validations/requiredFieldsValidation";
-import { ValidationComposite } from "../validations/validationComposite";
-import { ObjectIdValidation } from "../validations/objectIdValidation";
+import { Validation } from "../interfaces/";
+import { RequiredFieldsValidation, ValidationComposite, ObjectIdValidation } from "../validations/";
 
 export const deleteTaskValidationCompositeFactory = (): ValidationComposite => {
   const validations: Validation[] = [];

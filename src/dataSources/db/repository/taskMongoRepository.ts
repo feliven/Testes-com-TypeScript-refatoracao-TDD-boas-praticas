@@ -1,10 +1,7 @@
-import { NotFoundError } from "../../../adapters/presentations/api/errors/not-found-error";
+import { AddTaskModel, DeleteTaskModel, AddTaskRepository, DeleteTaskRepository } from "../../../usecases/";
 import { Task } from "../../../entities/task";
-import { AddTaskModel } from "../../../usecases/addTask";
-import { DeleteTaskModel } from "../../../usecases/deleteTask";
-import { AddTaskRepository } from "../../../usecases/repository/addTaskRepository";
-import { DeleteTaskRepository } from "../../../usecases/repository/deleteTaskRepository";
 import { MongoManager } from "../../config/mongoManager";
+import { NotFoundError } from "../../../adapters/presentations/api/errors/";
 
 export class TaskMongoRepository implements AddTaskRepository, DeleteTaskRepository {
   async add(taskData: AddTaskModel): Promise<Task> {

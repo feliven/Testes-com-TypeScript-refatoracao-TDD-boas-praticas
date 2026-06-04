@@ -1,8 +1,6 @@
 import { DateValidatorAdapter } from "../dateValidatorAdapter";
-import { Validation } from "../interfaces/validations";
-import { DateValidation } from "../validations/dateValidation";
-import { RequiredFieldsValidation } from "../validations/requiredFieldsValidation";
-import { ValidationComposite } from "../validations/validationComposite";
+import { Validation } from "../interfaces/";
+import { DateValidation, RequiredFieldsValidation, ValidationComposite } from "../validations/";
 
 export const addTaskValidationCompositeFactory = (): ValidationComposite => {
   const validations: Validation[] = [];

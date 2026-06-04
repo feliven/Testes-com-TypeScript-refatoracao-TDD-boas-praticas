@@ -1,9 +1,7 @@
 import { ObjectId } from "mongodb";
-import { HttpRequest, HttpResponse } from "../../interfaces/http";
+import { HttpRequest, HttpResponse, Controller, Validation } from "../../interfaces/";
+import { DeleteTask, DeleteTaskModel } from "../../../usecases/";
 import { badRequest, deleted, serverError, unknownError } from "../../presentations/api/httpResponses/httpResponses";
-import { Controller } from "../../interfaces/controller";
-import { DeleteTask, DeleteTaskModel } from "../../../usecases/deleteTask";
-import { Validation } from "../../interfaces/validations";
 
 export class DeleteTaskController implements Controller {
   constructor(

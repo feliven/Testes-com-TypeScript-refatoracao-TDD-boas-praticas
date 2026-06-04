@@ -1,6 +1,5 @@
-import { DateValidator } from "../interfaces/dateValidator";
-import { Validation } from "../interfaces/validations";
-import { InvalidParamError } from "../presentations/api/errors/invalid-param-error";
+import { DateValidator, Validation } from "../interfaces/";
+import { InvalidParamError } from "../presentations/api/errors/";
 
 export class DateValidation implements Validation {
   constructor(

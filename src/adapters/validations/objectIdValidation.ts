@@ -1,5 +1,5 @@
 import { ObjectId } from "mongodb";
-import { Validation } from "../interfaces/validations";
+import { Validation } from "../interfaces/";
 import { InvalidParamError } from "../presentations/api/errors/invalid-param-error";
 
 export class ObjectIdValidation implements Validation {

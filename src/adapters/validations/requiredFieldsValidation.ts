@@ -1,5 +1,5 @@
-import { Validation } from "../interfaces/validations";
-import { MissingParamError } from "../presentations/api/errors/missing-param-error";
+import { Validation } from "../interfaces/";
+import { MissingParamError } from "../presentations/api/errors/";
 
 export class RequiredFieldsValidation implements Validation {
   constructor(private readonly field: string) {}

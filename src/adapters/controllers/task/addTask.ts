@@ -1,8 +1,6 @@
-import { HttpRequest, HttpResponse } from "../../interfaces/http";
+import { HttpRequest, HttpResponse, Controller, Validation } from "../../interfaces/";
+import { AddTask, AddTaskModel } from "../../../usecases/";
 import { badRequest, created, serverError, unknownError } from "../../presentations/api/httpResponses/httpResponses";
-import { Controller } from "../../interfaces/controller";
-import { AddTask, AddTaskModel } from "../../../usecases/addTask";
-import { Validation } from "../../interfaces/validations";
 
 export class AddTaskController implements Controller {
   constructor(

@@ -1,11 +1,8 @@
-import { DbAddTask } from "../../dataSources/db/dbAddTask";
-import { DbDeleteTask } from "../../dataSources/db/dbDeleteTask";
-import { LogErrorMongoRepository } from "../../dataSources/db/repository/logErrorMongoRepository";
-import { TaskMongoRepository } from "../../dataSources/db/repository/taskMongoRepository";
+import { Controller } from "../interfaces/";
+import { DbAddTask, DbDeleteTask, LogErrorMongoRepository, TaskMongoRepository } from "../../dataSources/";
 import { AddTaskController } from "../controllers/task/addTask";
 import { DeleteTaskController } from "../controllers/task/deleteTask";
 import { LogErrorControllerDecorator } from "../decorators/logErrorDecorator";
-import { Controller } from "../interfaces/controller";
 import { addTaskValidationCompositeFactory } from "./addTaskValidationCompositeFactory";
 import { deleteTaskValidationCompositeFactory } from "./deleteTaskValidationCompositeFactory";
 
