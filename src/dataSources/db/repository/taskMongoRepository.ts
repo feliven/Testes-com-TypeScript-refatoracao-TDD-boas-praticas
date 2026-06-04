@@ -1,10 +1,12 @@
+import { NotFoundError } from "../../../adapters/presentations/api/errors/not-found-error";
 import { Task } from "../../../entities/task";
 import { AddTaskModel } from "../../../usecases/addTask";
 import { DeleteTaskModel } from "../../../usecases/deleteTask";
 import { AddTaskRepository } from "../../../usecases/repository/addTaskRepository";
+import { DeleteTaskRepository } from "../../../usecases/repository/deleteTaskRepository";
 import { MongoManager } from "../../config/mongoManager";
 
-export class TaskMongoRepository implements AddTaskRepository {
+export class TaskMongoRepository implements AddTaskRepository, DeleteTaskRepository {
   async add(taskData: AddTaskModel): Promise<Task> {
     const taskCollection = MongoManager.getInstance().getCollection("tasks");
 
@@ -13,7 +15,7 @@ export class TaskMongoRepository implements AddTaskRepository {
     const taskById = await taskCollection.findOne({ _id: insertedId });
 
     if (!taskById) {
-      throw new Error("Tarefa não encontrada");
+      throw new NotFoundError(taskData);
     }
 
     const task: Task = {
@@ -32,7 +34,7 @@ export class TaskMongoRepository implements AddTaskRepository {
     const taskById = await taskCollection.findOne({ _id: taskData.id });
 
     if (!taskById) {
-      throw new Error("Tarefa não encontrada");
+      throw new NotFoundError(taskData);
     }
 
     const task: Task = {
@@ -42,11 +44,9 @@ export class TaskMongoRepository implements AddTaskRepository {
       date: taskById.date,
     };
 
-    await taskCollection.deleteOne({ _id: taskData.id });
+    const deleteResponse = await taskCollection.deleteOne({ _id: taskData.id });
 
-    const taskStillExists = await taskCollection.findOne({ _id: taskData.id });
-
-    if (taskStillExists) {
+    if (deleteResponse.deletedCount === 0) {
       throw new Error("Erro ao remover tarefa");
     }
 
