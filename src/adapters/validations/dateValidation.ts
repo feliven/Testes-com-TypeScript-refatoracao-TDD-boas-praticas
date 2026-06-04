@@ -10,9 +10,7 @@ export class DateValidation implements Validation {
   validate(data: Record<string, string>): Error | void {
     const date = data[this.field];
 
-    const dateIsValid = this.dateValidator.isValid(date);
-
-    if (!dateIsValid) {
+    if (!date || !this.dateValidator.isValid(date)) {
       return new InvalidParamError(this.field);
     }
   }

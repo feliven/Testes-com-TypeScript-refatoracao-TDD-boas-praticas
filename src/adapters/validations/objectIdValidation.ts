@@ -8,10 +8,8 @@ export class ObjectIdValidation implements Validation {
   validate(data: Record<string, string>): Error | void {
     const objectId = data[this.objectId];
 
-    const validId = ObjectId.isValid(objectId);
-
-    if (!validId) {
-      return new InvalidParamError(objectId);
+    if (!objectId || !ObjectId.isValid(objectId)) {
+      return new InvalidParamError(this.objectId);
     }
   }
 }

@@ -1,5 +1,5 @@
 import { HttpResponse } from "../../../interfaces/";
-import { ServerError, UnauthorizedError } from "../errors/";
+import { ServerError } from "../errors/";
 
 export const badRequest = (error: Error): HttpResponse => ({
   statusCode: 400,
