@@ -12,6 +12,11 @@ export const serverError = (error: Error): HttpResponse => ({
   body: new ServerError(error.stack as string),
 });
 
+export const unknownError = (error: unknown): HttpResponse => ({
+  statusCode: 520,
+  body: error,
+});
+
 export const created = (data: any): HttpResponse => ({
   statusCode: 201,
   body: data,
