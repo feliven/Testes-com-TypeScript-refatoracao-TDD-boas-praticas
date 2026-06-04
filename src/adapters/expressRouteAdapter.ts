@@ -12,7 +12,7 @@ export const expressRouteAdapter = (controller: Controller) => {
     if (httpResponse.statusCode === 201) {
       res.status(201).json(httpResponse.body);
     } else {
-      res.status(httpResponse.statusCode).json({ error: httpResponse.body.message });
+      res.status(httpResponse.statusCode).json({ error: (httpResponse.body as Error).message });
     }
   };
 };

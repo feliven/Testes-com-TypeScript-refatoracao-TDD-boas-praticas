@@ -12,7 +12,10 @@ export class LogErrorControllerDecorator implements Controller {
     const httpResponse = await this.controller.handle(httpRequest);
 
     if (httpResponse.statusCode === 500) {
-      await this.logErrorRepository.log(httpResponse.body.stack);
+      const errorStack = (httpResponse.body as Error).stack;
+      const stackResponse = errorStack ?? (httpResponse.body as string);
+
+      await this.logErrorRepository.log(stackResponse);
     }
     return httpResponse;
   }

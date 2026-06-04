@@ -1,8 +1,8 @@
-export interface HttpResponse {
-  body?: any;
+export interface HttpResponse<T = unknown> {
+  body?: T;
   statusCode: number;
 }
 
-export interface HttpRequest {
-  body?: any;
+export interface HttpRequest<T = unknown> {
+  body?: T;
 }

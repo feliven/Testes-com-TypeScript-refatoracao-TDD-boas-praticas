@@ -17,10 +17,11 @@ export const unknownError = (error: unknown): HttpResponse => ({
   body: error,
 });
 
-export const created = (data: any): HttpResponse => ({
+export const created = (data: unknown): HttpResponse => ({
   statusCode: 201,
   body: data,
 });
+
 export const noContent = (): HttpResponse => ({
   statusCode: 204,
 });

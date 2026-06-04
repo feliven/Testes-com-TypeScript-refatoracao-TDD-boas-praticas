@@ -1,7 +1,7 @@
 import { HttpRequest, HttpResponse } from "../../interfaces/http";
 import { badRequest, created, serverError, unknownError } from "../../presentations/api/httpResponses/httpResponses";
 import { Controller } from "../../interfaces/controller";
-import { AddTask } from "../../../usecases/addTask";
+import { AddTask, AddTaskModel } from "../../../usecases/addTask";
 import { Validation } from "../../interfaces/validations";
 
 export class AddTaskController implements Controller {
@@ -18,7 +18,7 @@ export class AddTaskController implements Controller {
         return badRequest(error);
       }
 
-      const { title, description, date } = httpRequest.body;
+      const { title, description, date } = httpRequest.body as AddTaskModel;
 
       const task = await this.addTask.add({ title, description, date });
 
