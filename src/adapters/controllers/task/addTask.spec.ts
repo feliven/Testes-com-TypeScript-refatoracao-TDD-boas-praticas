@@ -1,6 +1,7 @@
 import { Task } from "../../../entities/task";
 import { AddTask, AddTaskModel } from "../../../usecases";
 import { HttpRequest, Validation } from "../../interfaces";
+import { serverError } from "../../presentations/api/httpResponses/httpResponses";
 import { AddTaskController } from "./addTask";
 
 const makeAddTask = (): AddTask => {
@@ -66,5 +67,30 @@ describe("AddTask Controller", () => {
       description: "any_description",
       date: "30/06/2026",
     });
+  });
+
+  test("deve chamar Validation com valores corretos", async () => {
+    const { validationStub, sut } = makeSut();
+    const validateSpy = vi.spyOn(validationStub, "validate");
+
+    const httpRequest = makeFakeRequest();
+    await sut.handle(httpRequest);
+
+    expect(validateSpy).toHaveBeenCalledWith(httpRequest.body);
+  });
+
+  test("deve retornar 500 se AddTask der erro", async () => {
+    const { sut, addTaskStub } = makeSut();
+
+    vi.spyOn(addTaskStub, "add").mockImplementationOnce(async () => {
+      return Promise.reject(new Error());
+    });
+
+    const httpRequest = makeFakeRequest();
+
+    const httpResponse = await sut.handle(httpRequest);
+
+    expect(httpResponse.statusCode).toBe(500);
+    expect(httpResponse).toEqual(serverError(new Error()));
   });
 });
