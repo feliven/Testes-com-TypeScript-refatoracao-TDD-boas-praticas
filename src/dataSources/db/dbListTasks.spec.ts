@@ -15,7 +15,7 @@ describe("DB ListTasks", () => {
     return { sut, repositoryStub };
   };
 
-  const makeRepository = () => {
+  const makeRepository = (): ListTasksRepository => {
     class RepositoryStub implements ListTasksRepository {
       async list(): Promise<Task[]> {
         return makeFakeTasks();

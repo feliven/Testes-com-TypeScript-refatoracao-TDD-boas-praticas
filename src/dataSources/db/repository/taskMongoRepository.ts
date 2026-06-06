@@ -1,9 +1,41 @@
-import { AddTaskModel, DeleteTaskModel, AddTaskRepository, DeleteTaskRepository } from "../../../usecases/";
+import {
+  AddTaskModel,
+  DeleteTaskModel,
+  AddTaskRepository,
+  DeleteTaskRepository,
+  ListTasksRepository,
+} from "../../../usecases/";
 import { Task } from "../../../entities/task";
 import { MongoManager } from "../../config/mongoManager";
 import { NotFoundError } from "../../../adapters/presentations/api/errors/";
 
-export class TaskMongoRepository implements AddTaskRepository, DeleteTaskRepository {
+export class TaskMongoRepository implements AddTaskRepository, DeleteTaskRepository, ListTasksRepository {
+  async list(): Promise<Task[]> {
+    const taskCollection = MongoManager.getInstance().getCollection("tasks");
+
+    const response = await taskCollection.find().toArray();
+
+    const tasks: Task[] = [];
+
+    for (let i = 0; i < response.length; i++) {
+      const document = response[i];
+
+      if (document === undefined) {
+        break;
+      }
+
+      const taskObj = {
+        title: document.title,
+        description: document.description,
+        date: document.date,
+      } as Task;
+
+      tasks.push(taskObj);
+    }
+
+    return tasks;
+  }
+
   async add(taskData: AddTaskModel): Promise<Task> {
     const taskCollection = MongoManager.getInstance().getCollection("tasks");
 
