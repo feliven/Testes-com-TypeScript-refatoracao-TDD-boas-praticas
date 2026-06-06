@@ -8,8 +8,22 @@ import {
   ListTasksRepository,
 } from "../../../usecases/";
 import { TaskMongoRepository } from "./taskMongoRepository";
+import { MongoManager } from "../../config/mongoManager";
+
+declare global {
+  var __MONGO_URI__: string;
+}
 
 describe("TaskMongoRepository", () => {
+  it("deve se conectar ao MongoDB", async () => {
+    const client = MongoManager.getInstance();
+    await client.connect(globalThis.__MONGO_URI__);
+    const dbTest = client.getCollection("test");
+    const result = await dbTest.find().toArray();
+
+    expect(result).toBeDefined();
+  });
+
   interface SutTypes {
     sut: TaskMongoRepository;
   }
