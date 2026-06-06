@@ -21,6 +21,11 @@ export const created = (data: unknown): HttpResponse => ({
   body: data,
 });
 
+export const ok = (data: unknown): HttpResponse => ({
+  statusCode: 200,
+  body: data,
+});
+
 export const noContent = (): HttpResponse => ({
   statusCode: 204,
 });
