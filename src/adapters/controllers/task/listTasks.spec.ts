@@ -44,7 +44,10 @@ const makeFakeTasks = (): Task[] => {
 
 describe("ListTasks Controller", () => {
   it("deve retornar 204 se lista estiver vazia", async () => {
-    const sut = new ListTasksController();
+    const { sut, listTasksStub } = makeSut();
+    vi.spyOn(listTasksStub, "list").mockImplementationOnce(() => {
+      return Promise.resolve([]);
+    });
     const tasks = await sut.handle({});
 
     expect(tasks).toEqual(noContent());
