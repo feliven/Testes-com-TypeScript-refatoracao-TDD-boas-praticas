@@ -11,6 +11,7 @@
     "start": "tsc-watch --project tsconfig.build.json --onSuccess \"node dist/index.js\"",
     "test": "vitest",
     "test:run": "vitest run",
+    "test:verbose": "vitest run --reporter=verbose",
     "typecheck": "tsc --noEmit"
   },
   "devDependencies": {
