@@ -19,6 +19,13 @@ export class MongoManager {
     }
   }
 
+  public async close() {
+    if (this.client) {
+      await this.client.close();
+      this.client = undefined;
+    }
+  }
+
   public getCollection(name: string): Collection {
     if (!this.client) {
       throw new Error("MongoDB Client não está conectado");
