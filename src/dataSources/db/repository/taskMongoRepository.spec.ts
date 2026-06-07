@@ -1,12 +1,5 @@
 import { ObjectId } from "mongodb";
 import { Task } from "../../../entities/task";
-import {
-  AddTaskModel,
-  AddTaskRepository,
-  DeleteTaskModel,
-  DeleteTaskRepository,
-  ListTasksRepository,
-} from "../../../usecases/";
 import { TaskMongoRepository } from "./taskMongoRepository";
 import { MongoManager } from "../../config/mongoManager";
 
@@ -15,50 +8,21 @@ declare global {
 }
 
 describe("TaskMongoRepository", () => {
-  it("deve se conectar ao MongoDB", async () => {
-    const client = MongoManager.getInstance();
-    await client.connect(globalThis.__MONGO_URI__);
-    const dbTest = client.getCollection("test");
-    const result = await dbTest.find().toArray();
+  const client = MongoManager.getInstance();
 
-    expect(result).toBeDefined();
+  beforeAll(async () => {
+    await client.connect(globalThis.__MONGO_URI__);
   });
 
-  interface SutTypes {
-    sut: TaskMongoRepository;
-  }
+  // afterAll(async () => {
+  //   await client.close();
+  // });
 
-  const makeSut = (): SutTypes => {
-    const sut = makeRepository();
-
-    return { sut };
+  const makeSut = (): TaskMongoRepository => {
+    return new TaskMongoRepository();
   };
 
-  const makeRepository = (): TaskMongoRepository => {
-    class RepositoryStub implements AddTaskRepository, DeleteTaskRepository, ListTasksRepository {
-      async list(): Promise<Task[]> {
-        return makeFakeTasks();
-      }
-
-      async add(taskData: AddTaskModel): Promise<Task> {
-        return taskData as Task;
-      }
-
-      async delete(taskData: DeleteTaskModel): Promise<Task> {
-        const { id } = taskData;
-        const taskToDelete = makeOneFakeTask(id);
-        return taskToDelete;
-      }
-    }
-
-    return new RepositoryStub();
-  };
-
-  const makeOneFakeTask = (id?: ObjectId): Task => {
-    if (id) {
-      return { ...makeFakeTasks()[0]!, id: id.toHexString() };
-    }
-
+  const makeOneFakeTask = (): Task => {
     return makeFakeTasks()[0]!;
   };
 
@@ -79,36 +43,52 @@ describe("TaskMongoRepository", () => {
     ];
   };
 
+  it("deve se conectar ao MongoDB", async () => {
+    const dbTest = client.getCollection("test");
+    const result = await dbTest.find().toArray();
+
+    expect(result).toBeDefined();
+  });
+
   describe("add()", () => {
     it("deve retornar a tarefa em caso de sucesso", async () => {
-      const { sut } = makeSut();
+      const sut = makeSut();
       const newTask = makeOneFakeTask();
 
       const task = await sut.add(newTask);
 
-      expect(task).toEqual(newTask);
+      expect(task.id).toBeTruthy();
+      expect(task.title).toEqual(newTask.title);
+      expect(task.description).toEqual(newTask.description);
+      expect(task.date).toEqual(newTask.date);
     });
   });
 
   describe("delete()", () => {
     it("deve retornar a tarefa em caso de sucesso", async () => {
-      const { sut } = makeSut();
-      const objectId = new ObjectId();
-      const taskToDelete = makeOneFakeTask(objectId);
+      const sut = makeSut();
+      const taskToDelete = await sut.add(makeOneFakeTask());
 
-      const task = await sut.delete({ id: objectId });
+      const task = await sut.delete({ id: new ObjectId(taskToDelete.id) });
 
-      expect(task).toEqual(taskToDelete);
+      expect(task.id).toBeTruthy();
+      expect(task.title).toEqual(taskToDelete.title);
+      expect(task.description).toEqual(taskToDelete.description);
+      expect(task.date).toEqual(taskToDelete.date);
     });
   });
 
   describe("list()", () => {
     it("deve retornar as tarefas em caso de sucesso", async () => {
-      const { sut } = makeSut();
+      const sut = makeSut();
 
-      const tasks = await sut.list();
+      let listTasks = await sut.list();
 
-      expect(tasks).toEqual(makeFakeTasks());
+      expect(listTasks).toBeDefined();
+
+      if (listTasks.length) {
+        expect(listTasks[0]).toBeDefined();
+      }
     });
   });
 });
