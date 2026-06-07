@@ -6,7 +6,11 @@ export class DbUpdateTask implements UpdateTask {
   constructor(private readonly updateTaskRepository: UpdateTaskRepository) {}
 
   async update(taskData: UpdateTaskModel): Promise<Task> {
-    const task = await this.updateTaskRepository.update(taskData);
-    return task;
+    try {
+      const task = await this.updateTaskRepository.update(taskData);
+      return task;
+    } catch (error) {
+      throw error;
+    }
   }
 }
