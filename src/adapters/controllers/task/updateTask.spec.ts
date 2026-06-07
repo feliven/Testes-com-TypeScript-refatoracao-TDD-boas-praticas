@@ -76,9 +76,7 @@ describe("UpdateTaskController", () => {
 
   it("deve retornar 500 se UpdateTask for lançado", async () => {
     const { updateTaskStub, sut } = makeSut();
-    vi.spyOn(updateTaskStub, "update").mockImplementationOnce(async () => {
-      return Promise.reject(new Error());
-    });
+    vi.spyOn(updateTaskStub, "update").mockRejectedValueOnce(new Error());
 
     const httpRequest = makeFakeRequest(makeOneFakeTask());
     const httpResponse = await sut.handle(httpRequest);
@@ -87,16 +85,16 @@ describe("UpdateTaskController", () => {
     expect(httpResponse).toEqual(serverError(new Error()));
   });
 
-  it("deve retornar 400 e body vazio se validação falhar", async () => {
+  it("deve retornar 400 se validação falhar", async () => {
     const { validationStub, sut } = makeSut();
     const validateSpy = vi.spyOn(validationStub, "validate").mockReturnValueOnce(new Error());
 
     const httpRequest = makeFakeRequest(makeOneFakeTask());
-    const responsePromise = sut.handle(httpRequest);
+    const httpResponse = await sut.handle(httpRequest);
 
     expect(validateSpy).toHaveBeenCalledWith(httpRequest.body);
-    await expect(responsePromise).resolves.toMatchObject({ body: {} });
-    await expect(responsePromise).resolves.toMatchObject({ statusCode: 400 });
+    expect(httpResponse.statusCode).toBe(400);
+    expect(httpResponse.body).toEqual(new Error());
   });
 
   it("deve chamar UpdateTask com valores corretos quando apenas uma parte da solicitação for enviada", async () => {
