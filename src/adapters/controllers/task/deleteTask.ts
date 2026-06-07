@@ -1,6 +1,7 @@
 import { HttpRequest, HttpResponse, Controller, Validation } from "../../interfaces/";
 import { DeleteTask, DeleteTaskModel } from "../../../usecases/";
-import { badRequest, ok, serverError, unknownError } from "../../presentations/api/httpResponses/httpResponses";
+import { badRequest, ok } from "../../presentations/api/httpResponses/httpResponses";
+import { errorHandler } from "../../presentations/api/errorHandler";
 
 export class DeleteTaskController implements Controller {
   constructor(
@@ -25,10 +26,7 @@ export class DeleteTaskController implements Controller {
       // throw new Error("erro forçado");
       return ok(task);
     } catch (error) {
-      if (error instanceof Error) {
-        return serverError(error);
-      }
-      return unknownError(error);
+      return errorHandler(error);
     }
   }
 }

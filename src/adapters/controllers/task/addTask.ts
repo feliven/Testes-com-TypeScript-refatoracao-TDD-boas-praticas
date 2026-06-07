@@ -1,6 +1,7 @@
 import { HttpRequest, HttpResponse, Controller, Validation } from "../../interfaces/";
 import { AddTask, AddTaskModel } from "../../../usecases/";
-import { badRequest, created, serverError, unknownError } from "../../presentations/api/httpResponses/httpResponses";
+import { badRequest, created } from "../../presentations/api/httpResponses/httpResponses";
+import { errorHandler } from "../../presentations/api/errorHandler";
 
 export class AddTaskController implements Controller {
   constructor(
@@ -23,10 +24,7 @@ export class AddTaskController implements Controller {
       // throw new Error("erro forçado");
       return created(task);
     } catch (error) {
-      if (error instanceof Error) {
-        return serverError(error);
-      }
-      return unknownError(error);
+      return errorHandler(error);
     }
   }
 }
