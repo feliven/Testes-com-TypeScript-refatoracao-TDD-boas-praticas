@@ -1,6 +1,7 @@
 import { Task } from "../../../entities/task";
 import { UpdateTask, UpdateTaskModel } from "../../../usecases";
 import { Validation, HttpRequest } from "../../interfaces";
+import { serverError } from "../../presentations/api/httpResponses/httpResponses";
 import { UpdateTaskController } from "./updateTask";
 
 describe("UpdateTaskController", () => {
@@ -37,6 +38,10 @@ describe("UpdateTaskController", () => {
     return new ValidationStub();
   };
 
+  const makeOneFakeTask = (): Task => {
+    return makeFakeTasks()[0]!;
+  };
+
   const makeFakeTasks = (): Task[] => {
     return [
       {
@@ -54,27 +59,46 @@ describe("UpdateTaskController", () => {
     ];
   };
 
-  const makeFakeRequest = (): HttpRequest => {
+  const makeFakeRequest = (task: Task): HttpRequest => {
     return {
-      body: {
-        title: "any_title",
-        description: "any_description",
-        date: "30/06/2026",
-      },
+      body: task,
     };
   };
 
-  it("Deve retornar 200 em caso de sucesso", async () => {
-    const { updateTaskStub, sut } = makeSut();
-    const updateSpy = vi.spyOn(updateTaskStub, "update");
+  it("deve retornar 200 em caso de sucesso", async () => {
+    const { sut } = makeSut();
 
-    const httpRequest = makeFakeRequest();
+    const httpRequest = makeFakeRequest(makeOneFakeTask());
     const httpResponse = await sut.handle(httpRequest);
 
     expect(httpResponse.statusCode).toBe(200);
   });
-  it("Deve retornar 500 se UpdateTask for lançado", async () => {});
-  it("Deve retornar 400 se a validação falhar", async () => {});
-  it("Deve chamar UpdateTask com os valores corretos quando apenas uma parte da solicitação for enviada", async () => {});
-  it("Deve chamar UpdateTask com os valores corretos quando a solicitação completa for enviada", async () => {});
+
+  it("deve retornar 500 se UpdateTask for lançado", async () => {
+    const { updateTaskStub, sut } = makeSut();
+    vi.spyOn(updateTaskStub, "update").mockImplementationOnce(async () => {
+      return Promise.reject(new Error());
+    });
+
+    const httpRequest = makeFakeRequest(makeOneFakeTask());
+    const httpResponse = await sut.handle(httpRequest);
+
+    expect(httpResponse.statusCode).toBe(500);
+    expect(httpResponse).toEqual(serverError(new Error()));
+  });
+
+  it("deve retornar 400 se a validação falhar", async () => {
+    const { validationStub, sut } = makeSut();
+    const validateSpy = vi.spyOn(validationStub, "validate").mockReturnValueOnce(new Error());
+
+    const httpRequest = makeFakeRequest(makeOneFakeTask());
+    const httpResponse = await sut.handle(httpRequest);
+
+    expect(validateSpy).toHaveBeenCalledWith(httpRequest.body);
+    expect(httpResponse.statusCode).toBe(400);
+  });
+
+  it("deve chamar UpdateTask com os valores corretos quando apenas uma parte da solicitação for enviada", async () => {});
+
+  it("deve chamar UpdateTask com os valores corretos quando a solicitação completa for enviada", async () => {});
 });
