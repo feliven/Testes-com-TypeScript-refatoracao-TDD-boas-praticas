@@ -1,6 +1,7 @@
 import { MongoManager } from "../../../../dataSources";
 import request from "supertest";
 import app from "../config/app";
+import { AddTaskModel, UpdateTaskModel } from "../../../../usecases";
 
 describe("TaskRoutes", () => {
   const client = MongoManager.getInstance();
@@ -14,14 +15,47 @@ describe("TaskRoutes", () => {
   });
 
   describe("GET", () => {
-    it("deve listar 204 se a lista estiver vazia", async () => {
+    it("deve listar 204 se lista estiver vazia", async () => {
       const response = await request(app).get("/api/tasks").set("Accept", "application/json");
 
       expect(response.status).toEqual(204);
     });
   });
 
+  describe("POST", () => {
+    it("deve retornar 201 ao chamar rota para criar tarefa", async () => {
+      const task: AddTaskModel = {
+        title: "title1",
+        description: "desc1",
+        date: "01/01/2001",
+      };
+
+      const response = await request(app).post("/api/tasks").set("Accept", "application/json").send(task);
+
+      expect(response.status).toEqual(201);
+    });
+  });
+
   describe("PUT", () => {
-    it("Deve retornar 204 ao chamar a rota para atualizar a tarefa", async () => {});
+    it("deve retornar 200 ao chamar rota para atualizar tarefa", async () => {
+      const newTask: AddTaskModel = {
+        title: "title1",
+        description: "desc1",
+        date: "01/01/2001",
+      };
+
+      const postResponse = await request(app).post("/api/tasks").set("Accept", "application/json").send(newTask);
+
+      const taskId = postResponse.body.id as string;
+
+      const updatedTask: UpdateTaskModel = {
+        id: taskId,
+        title: "title2",
+      };
+
+      const response = await request(app).put("/api/tasks").set("Accept", "application/json").send(updatedTask);
+
+      expect(response.status).toEqual(200);
+    });
   });
 });
