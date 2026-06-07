@@ -9,7 +9,8 @@ import {
 } from "../../../usecases/";
 import { Task } from "../../../entities/task";
 import { MongoManager } from "../../config/mongoManager";
-import { NotFoundError } from "../../../adapters/presentations/api/errors/";
+import { InvalidParamError, NotFoundError } from "../../../adapters/presentations/api/errors/";
+import { ObjectId } from "mongodb";
 
 export class TaskMongoRepository
   implements AddTaskRepository, UpdateTaskRepository, DeleteTaskRepository, ListTasksRepository
@@ -53,11 +54,13 @@ export class TaskMongoRepository
   }
 
   async update(taskData: UpdateTaskModel): Promise<Task> {
+    if (!ObjectId.isValid(taskData.id)) {
+      throw new InvalidParamError("id");
+    }
+
     const taskCollection = MongoManager.getInstance().getCollection("tasks");
 
-    const { insertedId } = await taskCollection.insertOne(taskData);
-
-    const taskById = await taskCollection.findOne({ _id: insertedId });
+    const taskById = await taskCollection.findOne({ _id: taskData.id });
 
     if (!taskById) {
       throw new NotFoundError(taskData);
@@ -65,15 +68,21 @@ export class TaskMongoRepository
 
     const task: Task = {
       id: taskById._id.toHexString(),
-      title: taskById.title,
-      description: taskById.description,
-      date: taskById.date,
+      title: taskData.title ?? taskById.title,
+      description: taskData.description ?? taskById.description,
+      date: taskData.date ?? taskById.date,
     };
+
+    await taskCollection.updateOne({ _id: taskData.id }, { $set: task });
 
     return task;
   }
 
   async delete(taskData: DeleteTaskModel): Promise<Task> {
+    if (!ObjectId.isValid(taskData.id)) {
+      throw new InvalidParamError(taskData.id.toHexString());
+    }
+
     const taskCollection = MongoManager.getInstance().getCollection("tasks");
 
     const taskById = await taskCollection.findOne({ _id: taskData.id });

@@ -2,6 +2,7 @@ import { ObjectId } from "mongodb";
 import { Task } from "../../../entities/task";
 import { TaskMongoRepository } from "./taskMongoRepository";
 import { MongoManager } from "../../config/mongoManager";
+import { InvalidParamError, NotFoundError } from "../../../adapters/presentations/api/errors";
 
 describe("TaskMongoRepository", () => {
   const client = MongoManager.getInstance();
@@ -18,8 +19,8 @@ describe("TaskMongoRepository", () => {
     return new TaskMongoRepository();
   };
 
-  const makeOneFakeTask = (): Task => {
-    return makeFakeTasks()[0]!;
+  const makeOneFakeTask = (index: number = 0): Task => {
+    return makeFakeTasks()[index]!;
   };
 
   const makeFakeTasks = (): Task[] => {
@@ -47,7 +48,7 @@ describe("TaskMongoRepository", () => {
   });
 
   describe("add()", () => {
-    it("deve retornar a tarefa em caso de sucesso", async () => {
+    it("deve retornar tarefa em caso de sucesso", async () => {
       const sut = makeSut();
       const newTask = makeOneFakeTask();
 
@@ -61,13 +62,46 @@ describe("TaskMongoRepository", () => {
   });
 
   describe("update()", () => {
-    it("Deve atualizar tarefa com sucesso", async () => {});
-    it("Deve retornar InvalidParamError se o ID da tarefa for inválido", async () => {});
-    it("Deve retornar NotFoundError se nenhuma tarefa for encontrada para atualização", async () => {});
+    it("deve atualizar tarefa com sucesso", async () => {
+      const sut = makeSut();
+      const originalTask = await sut.add(makeOneFakeTask());
+      const originalTaskId = new ObjectId(originalTask.id);
+
+      const newTask = { ...makeOneFakeTask(1), id: originalTaskId };
+
+      const updatedTask = await sut.update(newTask);
+
+      expect(updatedTask.id).toBeTruthy();
+      expect(updatedTask.title).toEqual(newTask.title);
+      expect(updatedTask.description).toEqual(newTask.description);
+      expect(updatedTask.date).toEqual(newTask.date);
+    });
+
+    it("deve retornar InvalidParamError se ID da tarefa for inválido", async () => {
+      const sut = makeSut();
+      const originalTaskId = "" as unknown as ObjectId;
+
+      const newTask = { ...makeOneFakeTask(1), id: originalTaskId };
+
+      const updatedTaskPromise = sut.update(newTask);
+
+      await expect(updatedTaskPromise).rejects.toThrow(new InvalidParamError("id"));
+    });
+
+    it("deve retornar NotFoundError se nenhuma tarefa for encontrada para atualização", async () => {
+      const sut = makeSut();
+      const taskId = new ObjectId();
+
+      const newTask = { ...makeOneFakeTask(1), id: taskId };
+
+      const updatedTaskPromise = sut.update(newTask);
+
+      await expect(updatedTaskPromise).rejects.toThrow(new NotFoundError(newTask));
+    });
   });
 
   describe("delete()", () => {
-    it("deve retornar a tarefa em caso de sucesso", async () => {
+    it("deve retornar tarefa em caso de sucesso", async () => {
       const sut = makeSut();
       const taskToDelete = await sut.add(makeOneFakeTask());
 
@@ -86,7 +120,7 @@ describe("TaskMongoRepository", () => {
       await taskCollection.deleteMany({});
     });
 
-    it("deve retornar as tarefas em caso de sucesso", async () => {
+    it("deve retornar tarefas em caso de sucesso", async () => {
       const sut = makeSut();
       const tasks = makeFakeTasks();
 

@@ -1,7 +1,8 @@
+import { ObjectId } from "mongodb";
 import { Task } from "../entities/task";
 
 export interface UpdateTaskModel {
-  id: string;
+  id: ObjectId;
   title?: string;
   description?: string;
   date?: string;
