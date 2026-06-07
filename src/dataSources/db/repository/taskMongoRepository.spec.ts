@@ -79,15 +79,28 @@ describe("TaskMongoRepository", () => {
   });
 
   describe("list()", () => {
+    beforeEach(async () => {
+      const taskCollection = client.getCollection("tasks");
+      await taskCollection.deleteMany({});
+    });
+
     it("deve retornar as tarefas em caso de sucesso", async () => {
       const sut = makeSut();
+      const tasks = makeFakeTasks();
+
+      for (const task of tasks) {
+        await sut.add(task);
+      }
 
       let listTasks = await sut.list();
 
       expect(listTasks).toBeDefined();
 
-      if (listTasks.length) {
-        expect(listTasks[0]).toBeDefined();
+      for (let i = 0; i < listTasks.length; i++) {
+        expect(listTasks[i]).toBeTruthy();
+        expect(listTasks[i]?.title).toEqual(tasks[i]?.title);
+        expect(listTasks[i]?.description).toEqual(tasks[i]?.description);
+        expect(listTasks[i]?.date).toEqual(tasks[i]?.date);
       }
     });
   });
