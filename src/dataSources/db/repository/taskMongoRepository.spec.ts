@@ -10,13 +10,13 @@ declare global {
 describe("TaskMongoRepository", () => {
   const client = MongoManager.getInstance();
 
-  beforeAll(async () => {
+  beforeEach(async () => {
     await client.connect(globalThis.__MONGO_URI__);
   });
 
-  // afterAll(async () => {
-  //   await client.close();
-  // });
+  afterEach(async () => {
+    await client.close();
+  });
 
   const makeSut = (): TaskMongoRepository => {
     return new TaskMongoRepository();

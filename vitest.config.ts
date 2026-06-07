@@ -4,6 +4,6 @@ export default defineConfig({
   test: {
     globals: true,
     exclude: [...configDefaults.exclude, "dist/**/*"],
-    setupFiles: ["./setup/mongo-memory-server.ts"],
+    setupFiles: ["./mongo-memory-server.ts"],
   },
 });
