@@ -60,6 +60,12 @@ describe("TaskMongoRepository", () => {
     });
   });
 
+  describe("update()", () => {
+    it("Deve atualizar tarefa com sucesso", async () => {});
+    it("Deve retornar InvalidParamError se o ID da tarefa for inválido", async () => {});
+    it("Deve retornar NotFoundError se nenhuma tarefa for encontrada para atualização", async () => {});
+  });
+
   describe("delete()", () => {
     it("deve retornar a tarefa em caso de sucesso", async () => {
       const sut = makeSut();

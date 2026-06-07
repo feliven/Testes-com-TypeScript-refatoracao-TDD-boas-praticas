@@ -64,7 +64,7 @@ describe("UpdateTaskController", () => {
     };
   };
 
-  it.only("Deve retornar 200 em caso de sucesso", async () => {
+  it("Deve retornar 200 em caso de sucesso", async () => {
     const { updateTaskStub, sut } = makeSut();
     const updateSpy = vi.spyOn(updateTaskStub, "update");
 

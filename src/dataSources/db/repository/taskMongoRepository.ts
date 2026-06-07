@@ -2,14 +2,18 @@ import {
   AddTaskModel,
   DeleteTaskModel,
   AddTaskRepository,
+  UpdateTaskRepository,
   DeleteTaskRepository,
   ListTasksRepository,
+  UpdateTaskModel,
 } from "../../../usecases/";
 import { Task } from "../../../entities/task";
 import { MongoManager } from "../../config/mongoManager";
 import { NotFoundError } from "../../../adapters/presentations/api/errors/";
 
-export class TaskMongoRepository implements AddTaskRepository, DeleteTaskRepository, ListTasksRepository {
+export class TaskMongoRepository
+  implements AddTaskRepository, UpdateTaskRepository, DeleteTaskRepository, ListTasksRepository
+{
   async list(): Promise<Task[]> {
     const taskCollection = MongoManager.getInstance().getCollection("tasks");
 
@@ -28,6 +32,27 @@ export class TaskMongoRepository implements AddTaskRepository, DeleteTaskReposit
   }
 
   async add(taskData: AddTaskModel): Promise<Task> {
+    const taskCollection = MongoManager.getInstance().getCollection("tasks");
+
+    const { insertedId } = await taskCollection.insertOne(taskData);
+
+    const taskById = await taskCollection.findOne({ _id: insertedId });
+
+    if (!taskById) {
+      throw new NotFoundError(taskData);
+    }
+
+    const task: Task = {
+      id: taskById._id.toHexString(),
+      title: taskById.title,
+      description: taskById.description,
+      date: taskById.date,
+    };
+
+    return task;
+  }
+
+  async update(taskData: UpdateTaskModel): Promise<Task> {
     const taskCollection = MongoManager.getInstance().getCollection("tasks");
 
     const { insertedId } = await taskCollection.insertOne(taskData);

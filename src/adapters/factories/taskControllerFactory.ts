@@ -1,11 +1,21 @@
 import { Controller } from "../interfaces/";
-import { DbAddTask, DbDeleteTask, DbListTasks, LogErrorMongoRepository, TaskMongoRepository } from "../../dataSources/";
-import { AddTaskController } from "../controllers/task/addTask";
-import { DeleteTaskController } from "../controllers/task/deleteTask";
+import {
+  DbAddTask,
+  DbDeleteTask,
+  DbListTasks,
+  DbUpdateTask,
+  LogErrorMongoRepository,
+  TaskMongoRepository,
+} from "../../dataSources/";
 import { LogErrorControllerDecorator } from "../decorators/logErrorDecorator";
 import { addTaskValidationCompositeFactory } from "./addTaskValidationCompositeFactory";
 import { deleteTaskValidationCompositeFactory } from "./deleteTaskValidationCompositeFactory";
-import { ListTasksController } from "../controllers/task/listTasks";
+import {
+  AddTaskController,
+  UpdateTaskController,
+  DeleteTaskController,
+  ListTasksController,
+} from "../controllers/task";
 
 export const addTaskControllerFactory = (): Controller => {
   const taskMongoRepository = new TaskMongoRepository();
@@ -14,6 +24,15 @@ export const addTaskControllerFactory = (): Controller => {
   const logErrorMongoRepository = new LogErrorMongoRepository();
 
   return new LogErrorControllerDecorator(addTaskController, logErrorMongoRepository);
+};
+
+export const updateTaskControllerFactory = (): Controller => {
+  const taskMongoRepository = new TaskMongoRepository();
+  const dbUpdateTask = new DbUpdateTask(taskMongoRepository);
+  const updateTaskController = new UpdateTaskController(dbUpdateTask, addTaskValidationCompositeFactory());
+  const logErrorMongoRepository = new LogErrorMongoRepository();
+
+  return new LogErrorControllerDecorator(updateTaskController, logErrorMongoRepository);
 };
 
 export const deleteTaskControllerFactory = (): Controller => {

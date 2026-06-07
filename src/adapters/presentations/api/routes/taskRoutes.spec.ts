@@ -13,9 +13,15 @@ describe("TaskRoutes", () => {
     await client.close();
   });
 
-  it("deve listar 204 se a lista estiver vazia", async () => {
-    const response = await request(app).get("/api/tasks").set("Accept", "application/json");
+  describe("GET", () => {
+    it("deve listar 204 se a lista estiver vazia", async () => {
+      const response = await request(app).get("/api/tasks").set("Accept", "application/json");
 
-    expect(response.status).toEqual(204);
+      expect(response.status).toEqual(204);
+    });
+  });
+
+  describe("PUT", () => {
+    it("Deve retornar 204 ao chamar a rota para atualizar a tarefa", async () => {});
   });
 });
