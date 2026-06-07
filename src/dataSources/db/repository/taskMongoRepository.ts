@@ -15,23 +15,14 @@ export class TaskMongoRepository implements AddTaskRepository, DeleteTaskReposit
 
     const response = await taskCollection.find().toArray();
 
-    const tasks: Task[] = [];
-
-    for (let i = 0; i < response.length; i++) {
-      const document = response[i];
-
-      if (document === undefined) {
-        break;
-      }
-
-      const taskObj = {
-        title: document.title,
-        description: document.description,
-        date: document.date,
+    const tasks: Task[] = response.map((task) => {
+      return {
+        id: task._id.toHexString(),
+        title: task.title,
+        description: task.description,
+        date: task.date,
       } as Task;
-
-      tasks.push(taskObj);
-    }
+    });
 
     return tasks;
   }
