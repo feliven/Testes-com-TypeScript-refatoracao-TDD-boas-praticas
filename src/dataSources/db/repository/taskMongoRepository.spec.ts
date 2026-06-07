@@ -3,10 +3,6 @@ import { Task } from "../../../entities/task";
 import { TaskMongoRepository } from "./taskMongoRepository";
 import { MongoManager } from "../../config/mongoManager";
 
-declare global {
-  var __MONGO_URI__: string;
-}
-
 describe("TaskMongoRepository", () => {
   const client = MongoManager.getInstance();
 
