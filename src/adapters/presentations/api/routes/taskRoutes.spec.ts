@@ -23,6 +23,12 @@ describe("TaskRoutes", () => {
   });
 
   describe("POST", () => {
+    it("deve retornar 500 ao enviar objeto vazio através de rota para criar tarefa", async () => {
+      const response = await request(app).post("/api/tasks").set("Accept", "application/json").send();
+
+      expect(response.status).toEqual(500);
+    });
+
     it("deve retornar 201 ao chamar rota para criar tarefa", async () => {
       const task: AddTaskModel = {
         title: "title1",
@@ -37,6 +43,12 @@ describe("TaskRoutes", () => {
   });
 
   describe("PUT", () => {
+    it("deve retornar 500 ao enviar objeto vazio através de rota para atualizar tarefa", async () => {
+      const response = await request(app).put("/api/tasks").set("Accept", "application/json").send();
+
+      expect(response.status).toEqual(500);
+    });
+
     it("deve retornar 200 ao chamar rota para atualizar tarefa", async () => {
       const newTask: AddTaskModel = {
         title: "title1",
