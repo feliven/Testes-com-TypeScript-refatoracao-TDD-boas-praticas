@@ -54,7 +54,7 @@ const makeFakeRequest = (): HttpRequest => {
 };
 
 describe("AddTask Controller", () => {
-  test("Deve chamar AddTask com valores corretos", async () => {
+  test("deve chamar AddTask com valores corretos", async () => {
     const { addTaskStub, sut } = makeSut();
     const addSpy = vi.spyOn(addTaskStub, "add");
 

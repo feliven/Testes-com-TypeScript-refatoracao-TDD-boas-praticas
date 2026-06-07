@@ -60,7 +60,7 @@ describe("ListTasks Controller", () => {
     expect(tasks).toEqual(ok(makeFakeTasks()));
   });
 
-  it("deve verificar se a funcionalidade que lista tarefas é chamada corretamente", async () => {
+  it("deve verificar se funcionalidade que lista de tarefas é chamada corretamente", async () => {
     const { sut, listTasksStub } = makeSut();
     const listSpy = vi.spyOn(listTasksStub, "list");
 

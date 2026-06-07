@@ -18,7 +18,7 @@ describe("DbUpdateTask", () => {
   const makeRepository = (): UpdateTaskRepository => {
     class RepositoryStub implements UpdateTaskRepository {
       async update(taskData: Task): Promise<Task> {
-        return taskData;
+        return Promise.resolve(taskData);
       }
     }
 
