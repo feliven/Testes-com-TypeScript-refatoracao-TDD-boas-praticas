@@ -10,10 +10,10 @@ export class AtLeastOneFieldValidation implements Validation {
     for (const field of this.fields) {
       // Check for both undefined/null AND empty strings
       const isAbsent = data[field] === undefined || data[field] === null;
-      const isEmpty = data[field] === "";
+      const isEmptyString = typeof data[field] === "string" && data[field].trim() === "";
 
       // Return error immediately if an existing field is empty
-      if (!isAbsent && isEmpty) {
+      if (isEmptyString) {
         return new MissingParamError(field);
       }
 
