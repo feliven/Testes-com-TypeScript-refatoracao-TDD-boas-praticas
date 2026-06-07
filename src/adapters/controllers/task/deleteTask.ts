@@ -1,4 +1,3 @@
-import { ObjectId } from "mongodb";
 import { HttpRequest, HttpResponse, Controller, Validation } from "../../interfaces/";
 import { DeleteTask, DeleteTaskModel } from "../../../usecases/";
 import { badRequest, ok, serverError, unknownError } from "../../presentations/api/httpResponses/httpResponses";
@@ -18,7 +17,7 @@ export class DeleteTaskController implements Controller {
       }
 
       const deletionData: DeleteTaskModel = {
-        id: new ObjectId((httpRequest.body as DeleteTaskModel).id),
+        id: (httpRequest.body as DeleteTaskModel).id,
       };
 
       const task = await this.deleteTask.delete(deletionData);

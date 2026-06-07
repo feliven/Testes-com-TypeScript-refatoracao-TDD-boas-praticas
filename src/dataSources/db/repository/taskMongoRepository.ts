@@ -58,34 +58,35 @@ export class TaskMongoRepository
       throw new InvalidParamError("id");
     }
 
+    const objectId = new ObjectId(taskData.id);
     const taskCollection = MongoManager.getInstance().getCollection("tasks");
 
-    const taskById = await taskCollection.findOne({ _id: taskData.id });
+    const taskById = await taskCollection.findOne({ _id: objectId });
 
     if (!taskById) {
       throw new NotFoundError(taskData);
     }
 
-    const task: Task = {
-      id: taskById._id.toHexString(),
+    const updatedTask: Omit<Task, "id"> = {
       title: taskData.title ?? taskById.title,
       description: taskData.description ?? taskById.description,
       date: taskData.date ?? taskById.date,
     };
 
-    await taskCollection.updateOne({ _id: taskData.id }, { $set: task });
+    await taskCollection.updateOne({ _id: objectId }, { $set: updatedTask });
 
-    return task;
+    return { ...updatedTask, id: taskData.id };
   }
 
   async delete(taskData: DeleteTaskModel): Promise<Task> {
     if (!ObjectId.isValid(taskData.id)) {
-      throw new InvalidParamError(taskData.id.toHexString());
+      throw new InvalidParamError("id");
     }
 
+    const objectId = new ObjectId(taskData.id);
     const taskCollection = MongoManager.getInstance().getCollection("tasks");
 
-    const taskById = await taskCollection.findOne({ _id: taskData.id });
+    const taskById = await taskCollection.findOne({ _id: objectId });
 
     if (!taskById) {
       throw new NotFoundError(taskData);
@@ -98,7 +99,7 @@ export class TaskMongoRepository
       date: taskById.date,
     };
 
-    const deleteResponse = await taskCollection.deleteOne({ _id: taskData.id });
+    const deleteResponse = await taskCollection.deleteOne({ _id: objectId });
 
     if (deleteResponse.deletedCount === 0) {
       throw new Error("Erro ao remover tarefa");

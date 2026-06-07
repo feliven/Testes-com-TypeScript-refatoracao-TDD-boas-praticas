@@ -65,9 +65,9 @@ describe("TaskMongoRepository", () => {
     it("deve atualizar tarefa com sucesso", async () => {
       const sut = makeSut();
       const originalTask = await sut.add(makeOneFakeTask());
-      const originalTaskId = new ObjectId(originalTask.id);
+      const objectId = new ObjectId(originalTask.id);
 
-      const newTask = { ...makeOneFakeTask(1), id: originalTaskId };
+      const newTask = { ...makeOneFakeTask(1), id: objectId.toHexString() };
 
       const updatedTask = await sut.update(newTask);
 
@@ -79,7 +79,7 @@ describe("TaskMongoRepository", () => {
 
     it("deve retornar InvalidParamError se ID da tarefa for inválido", async () => {
       const sut = makeSut();
-      const originalTaskId = "" as unknown as ObjectId;
+      const originalTaskId = "";
 
       const newTask = { ...makeOneFakeTask(1), id: originalTaskId };
 
@@ -92,7 +92,7 @@ describe("TaskMongoRepository", () => {
       const sut = makeSut();
       const taskId = new ObjectId();
 
-      const newTask = { ...makeOneFakeTask(1), id: taskId };
+      const newTask = { ...makeOneFakeTask(1), id: taskId.toHexString() };
 
       const updatedTaskPromise = sut.update(newTask);
 
@@ -105,7 +105,7 @@ describe("TaskMongoRepository", () => {
       const sut = makeSut();
       const taskToDelete = await sut.add(makeOneFakeTask());
 
-      const task = await sut.delete({ id: new ObjectId(taskToDelete.id) });
+      const task = await sut.delete({ id: taskToDelete.id });
 
       expect(task.id).toBeTruthy();
       expect(task.title).toEqual(taskToDelete.title);

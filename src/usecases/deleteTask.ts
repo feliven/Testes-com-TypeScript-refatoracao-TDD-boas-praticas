@@ -1,8 +1,7 @@
-import { ObjectId } from "mongodb";
 import { Task } from "../entities/task";
 
 export interface DeleteTaskModel {
-  id: ObjectId;
+  id: string;
 }
 
 export interface DeleteTask {
