@@ -8,14 +8,17 @@ import {
   TaskMongoRepository,
 } from "../../dataSources/";
 import { LogErrorControllerDecorator } from "../decorators/logErrorDecorator";
-import { addTaskValidationCompositeFactory } from "./addTaskValidationCompositeFactory";
-import { deleteTaskValidationCompositeFactory } from "./deleteTaskValidationCompositeFactory";
 import {
   AddTaskController,
   UpdateTaskController,
   DeleteTaskController,
   ListTasksController,
 } from "../controllers/task";
+import {
+  addTaskValidationCompositeFactory,
+  deleteTaskValidationCompositeFactory,
+  updateTaskValidationCompositeFactory,
+} from ".";
 
 export const addTaskControllerFactory = (): Controller => {
   const taskMongoRepository = new TaskMongoRepository();
@@ -29,7 +32,7 @@ export const addTaskControllerFactory = (): Controller => {
 export const updateTaskControllerFactory = (): Controller => {
   const taskMongoRepository = new TaskMongoRepository();
   const dbUpdateTask = new DbUpdateTask(taskMongoRepository);
-  const updateTaskController = new UpdateTaskController(dbUpdateTask, addTaskValidationCompositeFactory());
+  const updateTaskController = new UpdateTaskController(dbUpdateTask, updateTaskValidationCompositeFactory());
   const logErrorMongoRepository = new LogErrorMongoRepository();
 
   return new LogErrorControllerDecorator(updateTaskController, logErrorMongoRepository);
