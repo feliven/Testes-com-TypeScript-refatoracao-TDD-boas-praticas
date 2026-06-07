@@ -29,8 +29,3 @@ export const ok = (data: unknown): HttpResponse => ({
 export const noContent = (): HttpResponse => ({
   statusCode: 204,
 });
-
-export const deleted = (data: unknown): HttpResponse => ({
-  statusCode: 200,
-  body: data,
-});
